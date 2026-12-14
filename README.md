@@ -23,9 +23,11 @@ Authors: Jörgen Backelin
 
 Location: On the Number of Semigroups of Natural Numbers, Part I, p. 198, §I.1, Theorem (i) and equation (1).
 
-Herbert S. Wilf proposed the counting question in 1978, p. 565, part (b). Jörgen Backelin gave the written solution in 1990.
+Registration kind: `written-result`
 
-Previous manuscript commit: `44ea43ccd2a1d4fa618694d713988a471ed06ddf`
+Herbert S. Wilf asked for the order of growth by conductor in 1978. Jörgen Backelin proved matching upper and lower bounds in 1990. The conductor is one more than the Frobenius number.
+
+Previous manuscript commit: `c80cfa79828dd7e465c591864cda8a4ac61c4492`
 
 ## 中文题名
 
