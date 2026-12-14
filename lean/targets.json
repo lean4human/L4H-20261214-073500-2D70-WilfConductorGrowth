@@ -11,18 +11,18 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "state": "preparing",
       "target_digest": "2a8fa5940c73b7ca6fae2b1d8a08124c472ee9efdef137363ed12485471d8a74",
       "source": {
-        "revision": "c80cfa79828dd7e465c591864cda8a4ac61c4492",
+        "revision": "3fe4a9563c862b102bc1ffc686c5b297a5e2b941",
         "path": "README.md",
-        "sha256": "96d73d28aceb5ff1ce5569984831c7c3164d6698050099b3d319c9e52e5bc064",
+        "sha256": "d10b3147cfa7327e6ed08aa147585621981a08b3926d6824a4128c2713ee66ca",
         "authors": [
           "Jörgen Backelin"
         ],
         "locator": "On the Number of Semigroups of Natural Numbers, Part I, p. 198, §I.1, Theorem (i) and equation (1).",
-        "prior_credit": "Herbert S. Wilf proposed the counting question in 1978, p. 565, part (b). Jörgen Backelin gave the written solution in 1990."
+        "prior_credit": "Herbert S. Wilf asked for the order of growth by conductor in 1978. Jörgen Backelin proved matching upper and lower bounds in 1990. The conductor is one more than the Frobenius number."
       },
       "reading": {
         "en": {
