@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-073500-2D70-WilfConductorGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2a8fa5940c73b7ca6fae2b1d8a08124c472ee9efdef137363ed12485471d8a74",
+      "source": {
+        "revision": "44ea43ccd2a1d4fa618694d713988a471ed06ddf",
+        "path": "README.md",
+        "sha256": "4d0887b2f288bb596550f18ad1773d82794410176467bb8c5de0ab82929d0dd1",
+        "authors": [
+          "Jörgen Backelin"
+        ],
+        "locator": "On the Number of Semigroups of Natural Numbers, Part I, p. 198, §I.1, Theorem (i) and equation (1).",
+        "prior_credit": "Herbert S. Wilf proposed the counting question in 1978, p. 565, part (b). Jörgen Backelin gave the written solution in 1990."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $n\\in\\mathbb{N}$, let $f(n)$ be the number of numerical semigroups of conductor exactly $n$. Wilf asked for the order of magnitude of $f(n)$ as $n\\to\\infty$.\n\nBackelin’s answer is $f(n)=\\Theta(2^{n/2})$. There exist positive real constants $A,B$ and a natural number $N$ such that every $n\\ge N$ satisfies\n$$\nA\\,2^{n/2}\\le f(n)\\le B\\,2^{n/2}.\n$$",
+          "title": "Wilf’s question on counting numerical semigroups by conductor",
+          "value": "Formalizes the growth order for the finite count of all numerical semigroups with a specified exact conductor, with positive uniform upper and lower constants beyond a threshold."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\mathbb{N}$，记 $f(n)$ 为导子恰为 $n$ 的数值半群个数。Wilf 问当 $n\\to\\infty$ 时，$f(n)$ 的增长阶是什么。\n\nBackelin 的答案是 $f(n)=\\Theta(2^{n/2})$。存在正实数 $A,B$ 和自然数 $N$，使每个 $n\\ge N$ 都满足\n$$\nA\\,2^{n/2}\\le f(n)\\le B\\,2^{n/2}.\n$$",
+          "title": "Wilf 关于按导子计数数值半群的问题",
+          "value": "将具有指定导子的全部数值半群的计数增长阶写成闭合命题，给出越过阈值后统一适用的正上下界常数。"
+        }
+      }
+    }
+  }
 }
