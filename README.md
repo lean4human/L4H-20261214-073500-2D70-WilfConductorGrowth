@@ -17,6 +17,37 @@ Herbert S. Wilf posed question (b) on p. 565 of his 1978 paper. Jörgen Backelin
 
 Here $\mathbb{N}=\{0,1,2,\ldots\}$. A numerical semigroup is an additive submonoid $S\subseteq\mathbb{N}$ with finite complement. Its conductor is the least $c\in\mathbb{N}$ such that every $m\ge c$ lies in $S$.
 
+## Source attribution
+
+Authors: Jörgen Backelin
+
+Location: On the Number of Semigroups of Natural Numbers, Part I, p. 198, §I.1, Theorem (i) and equation (1).
+
+Herbert S. Wilf proposed the counting question in 1978, p. 565, part (b). Jörgen Backelin gave the written solution in 1990.
+
+Previous manuscript commit: `44ea43ccd2a1d4fa618694d713988a471ed06ddf`
+
+## 中文题名
+
+Wilf 关于按导子计数数值半群的问题
+
+## 中文题面
+
+对每个 $n\in\mathbb{N}$，记 $f(n)$ 为导子恰为 $n$ 的数值半群个数。Wilf 问当 $n\to\infty$ 时，$f(n)$ 的增长阶是什么。
+
+Backelin 的答案是 $f(n)=\Theta(2^{n/2})$。存在正实数 $A,B$ 和自然数 $N$，使每个 $n\ge N$ 都满足
+$$
+A\,2^{n/2}\le f(n)\le B\,2^{n/2}.
+$$
+
+## 中文假设
+
+这里 $\mathbb{N}=\{0,1,2,\ldots\}$。数值半群是 $\mathbb{N}$ 中补集有限的加法子幺半群 $S$。它的导子是使每个 $m\ge c$ 都属于 $S$ 的最小自然数 $c$。
+
+## 中文来源说明
+
+Herbert S. Wilf 于 1978 年在论文第 565 页提出问题 (b)。Jörgen Backelin 在 Mathematica Scandinavica 第 66 卷（1990 年）第 198 页的定理 (i) 和式 (1) 中给出答案。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
