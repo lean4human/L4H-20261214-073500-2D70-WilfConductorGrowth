@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "自然数从零开始。只含零的子幺半群没有完整尾部而被排除。全体自然数拥有完整尾部并在导子为零时计入。",
+      "clause": "numerical-semigroups",
+      "conclusion": "每个被计入的子幺半群都满足数值半群定义，且每个达到指定导子的数值半群都产生一个被计入的子幺半群。",
+      "definitions": "AddSubmonoid ℕ 要求成员含零并对加法封闭。属于计数集合的 S 包含从 n 开始的整条尾部，故补集包含于有限初段。",
+      "dependencies": "此处只用 Mathlib 的自然数、加法子幺半群及序的最小元谓词。余有限性由尾部条件推出，无需另设原论文专用类型。",
+      "hypotheses": "题面先要求补集有限，因而存在某个尾部起点。Lean 直接在计数条件中要求最小尾部起点，给出同一余有限性。",
+      "nonvacuity": "对每个 n≥2，集合 {0}∪{m∈ℕ∣m≥n} 含零且对加法封闭，补集为从 1 到 n−1 的有限初段。",
+      "quantifiers": "集合的元素 S 遍及自然数的加法子幺半群。给定计数下标 n，内层尾部条件逐一检验每个自然数 m。",
+      "scope_and_credit": "Backelin 印刷第 198 页 §I.0 使用含零的自然数，并对正 Frobenius 数考虑补集非空且有限的子幺半群。 https://journals.msp.org/mscand/article/download/1319/1318#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "导子 0 对应 S=ℕ。导子 1 会使所有正数都属于 S，而零已属于 S，因此最小起点只能为 0。",
+      "clause": "least-conductor",
+      "conclusion": "当 n≥2 时，n−1 必须缺失，否则从 n−1 开始的尾部也全部属于 S。反过来，最大缺失数为 n−1 时恰好得到 IsLeast 的两项条件。",
+      "definitions": "IsLeast 同时断言 n 本身启动一条完整尾部，并且 n 是所有合格起点的下界。这两部分唯一确定导子。",
+      "dependencies": "Mathlib 的 IsLeast 在自然数序下包含成员关系和下界条件。将最大缺失数移位时，只在 n≥2 的范围内取自然数前驱。",
+      "hypotheses": "候选起点和被检验的尾部元素均为自然数。条件包含起点本身，故在 m=c 时也要求该元素属于 S。",
+      "nonvacuity": "例如 {0,2,3,4,…} 的起点 2 合格，起点 0 和 1 均因缺少 1 而失败，说明最小起点条件区分了较晚起点。",
+      "quantifiers": "候选起点 c 取遍自然数。对每个候选值，m 取遍自然数并在 c≤m 时要求 m∈S。IsLeast 对所有满足该条件的 c 检查 n≤c。",
+      "scope_and_credit": "Backelin 第 197 页引言写明 c=g+1，第 198 页 §I.0 把 g 定义为最大缺失数。Delgado v1 第 2 页也用最早完整尾部解释导子。 https://journals.msp.org/mscand/article/download/1319/1318#page=2 https://arxiv.org/pdf/1902.03461v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "导子 0 的精确计数为 1，导子 1 的精确计数为 0。Backelin 从 g=1 开始统计，转换后覆盖 n≥2。",
+      "clause": "count-by-conductor",
+      "conclusion": "计数按导子等于 n 建立。对每个 n≥2，取同一个 S 建立对应，得到 f(n)=|𝒮ₙ₋₁|，其中 𝒮 的下标是 Frobenius 数。",
+      "definitions": "Set.ncard 作用在满足导子条件的子幺半群集合上。子幺半群由其载集决定，每个候选由其在 n 以下的部分和固定尾部完全确定。",
+      "dependencies": "Set.ncard、AddSubmonoid 的外延性和尾部条件足以说明计数含义。将自然数计数放入实数不等式时显式使用实数强制转换。",
+      "hypotheses": "对计数本身无额外输入约束。通过 n 以下部分嵌入一个有限幂集，确保对每个 n 使用的 Set.ncard 都是真实的有限基数。",
+      "nonvacuity": "每个 n≥2 至少计入 {0} 与从 n 起的尾部之并，且固定的尾部之外只有有限种选择，计数既非空也有限。",
+      "quantifiers": "局部定义 f 对每个自然数 n 给出一个自然数。固定 n 后，基数计算枚举全部具有最小尾部起点 n 的加法子幺半群。",
+      "scope_and_credit": "Delgado v1 第 5 页 Problem 2.1(b) 转录 Wilf 对精确导子计数的原问。Backelin 的 𝒮_g 包含全部同一 Frobenius 数的数值半群，极大半群由定理 (ii) 另行计数。 https://arxiv.org/pdf/1902.03461v1#page=5 https://journals.msp.org/mscand/article/download/1319/1318#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结命题允许选 N=2，并覆盖之后的奇偶两类导子。Backelin 还证明了归一化后的严格下极限与上极限之差，题面所问增长阶只需要双边界。",
+      "clause": "growth-order",
+      "conclusion": "外部成果支持证明 `wishpool_target_prop`。其否定表示没有任何一组统一正界与阈值可同时成立，因而会推翻这项确定的增长阶答案。",
+      "definitions": "Theta 增长阶在这里指最终的正实常数倍双边比较。对自然次幂，Lean 的 (Real.sqrt 2)^n 表示实数尺度 2^(n/2)，分母 2 对应实数半指数。",
+      "dependencies": "书面推导使用有限计数对应、指数恒等式和 Backelin 式 (1)。冻结 Lean 文件导入 Mathlib 并定义命题，正式证明需要同一目标的题仓验证回执。",
+      "hypotheses": "比较在自然数下标上取最终尾部。正性约束保证下界具有实际信息，实数转换使上下界与基数在同一个序域中比较。",
+      "nonvacuity": "每个 N 都有 n=N 以及任意更大的自然数可检验。取 A=1/4、B=2、N=2 时，期刊式 (1) 提供所需的统一界。",
+      "quantifiers": "先选两个全局正实数 A、B 和一个自然数阈值 N，再对每个 n≥N 同时验证上下界。两个常数及阈值在选择 n 以前固定。",
+      "scope_and_credit": "Wilf 询问的是增长阶，Backelin 定理 (i) 的正下极限及有限上极限完整给出该阶，式 (1) 还给出显式统一界。出处是期刊第 198 页 §I.1。 https://journals.msp.org/mscand/article/download/1319/1318#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=N 时也须证明两界。取 N=2 可用 Backelin 对全部正整数 g 的式 (1)，包括对应的首项 g=1。",
+      "clause": "uniform-positive-constants",
+      "conclusion": "阈值之后的每个 n 必须同时满足两个弱不等式。改变 n 后仍使用原来的 A、B 和 N。",
+      "definitions": "N≤n 与中文 n≥N 方向一致。存在量词所在的位置使一组实数常数与一个自然数阈值服务于整段自然数尾部。",
+      "dependencies": "Lean 使用自然数的序比较下标，并用实数的严格序约束常数。式 (1) 通过导子移位给出存在量词的一组见证。",
+      "hypotheses": "唯一逐项比较的前提是 N≤n。没有关于嵌入维数、极大性、对称性或导子奇偶性的额外假设。",
+      "nonvacuity": "自然数序没有最大元，选择阈值后仍有无穷多项。正下界同时要求这些项的计数严格为正。",
+      "quantifiers": "A 与 B 都由存在量词绑定，各自满足严格正性。N 是存在量化的自然数，n 是后续全称量化的自然数，蕴含式限定 n≥N。",
+      "scope_and_credit": "英中题面都要求统一的正实上下界常数。该量词范围由 Backelin 第 198 页对每个正 Frobenius 数成立的估计覆盖。 https://journals.msp.org/mscand/article/download/1319/1318#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 为偶数，整数指数与 n/2 相差 1。当 n 为奇数，相差 3/2。两种情形可共用较小的正数 1/4。",
+      "clause": "lower-bound",
+      "conclusion": "式 (1) 左侧给出 f(n)≥2^floor((n−2)/2)≥2^(n/2−3/2)≥(1/4)·2^(n/2)，因此弱下界的方向和正性均相符。",
+      "definitions": "Lean 把有限自然数基数转成实数，并把正实常数 A 乘上自然次幂 (√2)^n，恰对应题面的半指数尺度。",
+      "dependencies": "依据 Backelin 第 198 页式 (1) 的下界与 §I.2 的计数论证，转换只需自然数向实数的嵌入、乘方换底和指数单调性。",
+      "hypotheses": "由式 (1) 使用 g=n−1≥1。对这些 n，整数指数 floor((n−2)/2) 至少为 n/2−3/2。",
+      "nonvacuity": "例如 n=2 时 f(2)=1。一般地也可任取 g/2 与 g 之间开区间内整数的子集，加入零及大于 g 的尾部，得到该下界数量的不同半群。",
+      "quantifiers": "固定同一个 A>0 及阈值 N 后，每个 n≥N 都必须满足这条下界。右侧 f(n) 随 n 取相应有限计数。",
+      "scope_and_credit": "这是 Backelin 对全部正 Frobenius 数的统一下界，转换后适用于所有 n≥2，涵盖原问的全部渐近下界。 https://journals.msp.org/mscand/article/download/1319/1318#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时 g=1 在式 (1) 的适用范围内。偶数 n 的指数估计取等，期刊给出的计数界仍为严格上界。",
+      "clause": "upper-bound",
+      "conclusion": "式 (1) 的严格上界给出 f(n)<4·2^floor((n−2)/2)≤2·2^(n/2)。放宽为 Lean 的弱上界即可取 B=2。",
+      "definitions": "右侧是正实常数与同一个半指数尺度的乘积，左侧是精确计数的实数值。Lean 的 ≤ 与题面同为弱上界。",
+      "dependencies": "Backelin 在 §I.2、印刷第 205 页明确取得式 (1) 的上界。将书面严格界转换成冻结目标的弱界只需指数单调性和实数序。",
+      "hypotheses": "代入 g=n−1 后，floor((n−2)/2)≤n/2−1 对全部 n≥2 成立，包含两个奇偶类。",
+      "nonvacuity": "要约束的是所有精确导子为 n 的半群。由有限幂集直接得到的粗上界至多为 2^n，Backelin 的估计提供所需的较低指数。",
+      "quantifiers": "同一个 B>0 作用于每个 n≥N，并与下界共享阈值和同一个按导子计数的函数 f。",
+      "scope_and_credit": "上界适用于 §I.0 定义的整个 𝒮_g，并与同一式 (1) 的下界合成 Wilf 问题 (b) 的完整答案。 https://journals.msp.org/mscand/article/download/1319/1318#page=2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "417ffbb374711f4059ba415b33ad1ce91eaf9c57f0e614b5cf406b468c490902",
+  "repository": "lean4human/L4H-20261214-073500-2D70-WilfConductorGrowth",
+  "reviewer_operation": "site-review-SYKzN5PJyoVsieZvYr-29Ba2xXPNQ9tHkm7sB-Nqop4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原问题的版本是 Herbert S. Wilf 的 A Circle-of-Lights Algorithm for the “Money-Changing Problem”，American Mathematical Monthly 85(7)（1978），562–565，文末第 565 页问题 (b)。出版 DOI 核对到该作者、题名与刊页。出版商全文返回 403，JSTOR 返回验证页面，因此原句以 Manuel Delgado 的 Conjecture of Wilf: A Survey 固定 arXiv:1902.03461v1 第 5 页 Problem 2.1(b) 的转录为据。“Let f(n) be the number of semigroups whose conductor is n. What is the order of magnitude of f(n) for n → ∞?” Delgado 第 6 页 §2.4 指向 Backelin，文末参考文献 [35] 回指 Wilf 的同一期刊版。 https://doi.org/10.1080/00029890.1978.11994639 https://arxiv.org/pdf/1902.03461v1#page=5\n\n直接核读了 Jörgen Backelin 的 On the Number of Semigroups of Natural Numbers，Mathematica Scandinavica 66(2)（1990），197–215，DOI 10.7146/math.scand.a-12304。管理引文直达 PDF 第 2 页即印刷第 198 页。本地固定 PDF 与期刊链接下载同为 SHA-256 b72e135443861efc2c87732a9ff7c0e1c04ed9e95f41689a385100cb3a790d43。第 197 页引言将第一个计数问题归给 Wilf 并写出 c=g+1。第 215 页参考文献 [3] 确认 Wilf 原作。第 198 页 §I.0 定义 𝒮_g 为全部 Frobenius 数恰为正整数 g 的数值半群。§I.1 定理 (i) 证明 0<liminf 2^(−g/2)|𝒮_g|<limsup 2^(−g/2)|𝒮_g|<∞。同页式 (1) 对每个正整数 g 给出 2^floor((g−1)/2)≤|𝒮_g|<4·2^floor((g−1)/2)，相应证明在 §I.2。 https://journals.msp.org/mscand/article/download/1319/1318#page=2\n\n对 n≥2，最小尾部起点 n 等价于最大缺失数 g=n−1。于是 f(n)=|𝒮ₙ₋₁|。对所有这些 n，n/2−3/2≤floor((n−2)/2)≤n/2−1。式 (1) 因此给出 (1/4)·2^(n/2)≤f(n)≤2·2^(n/2)。这完整回答所问增长阶，并支持证明冻结命题。定理 (ii) 的极大半群计数、按亏格的计数与原预检登记的逐半群 Wilf 不等式均有各自不同的量词或计数对象。Delgado 的综述用于核对原问和归属，Backelin 期刊原件给出两边的证明。\n\n同版管理回执 revision 6 的 publicationUrl 包含冻结提交 3fe4a9563c862b102bc1ffc686c5b297a5e2b941。实际 Target.lean 的 SHA-256 与 targetDigest 一致。管理登记以 Jörgen Backelin 为 written-result 的作者，采用 form=proved-in-source 和 written-proof 引文，并以 Herbert S. Wilf 为 1978 年原问提出者。Backelin 引文链接与第 198 页双语定位一致。Delgado 的引文作为转录及归属依据，原预检的 Eliahou 与固定 Lean 声明对应另一条 Wilf 不等式。对审核稿及管理回执的双语题名、题面、假设和来源已核对。指定 KaTeX 0.19.1 严格模式渲染通过英文 15 处和中文 16 处公式。两种语言的双边界都呈现两个半指数幂和两个弱不等号，中文有一处分拆书写并用文字给出同样的定义域。\n\nBackelin 的完整解答是所指期刊版的书面定理及证明。期刊说明旧文可免费阅读，文章页面与 Crossref 未列该 1990 篇的开放复用许可证。证据采用正式链接、准确书目和独立叙述。逐题回执及冻结坐标未附匹配目标的完整外部 Lean 声明、代码许可证或本站证明回执。当前审核支持来源准入，目标的正式 elaboration 与本站 proved 状态分别凭固定题仓提交的必需 CI、同次产物和实际受理回执确认。 https://journals.msp.org/mscand/about https://journals.msp.org/mscand/policies https://api.crossref.org/works/10.7146/math.scand.a-12304\n\n简报给出的 workers/1103-053 路径在当前工作区缺失。沿逐题实现回执和原核读登记定位到了正确的固定 Delgado v1 和 Backelin 期刊 PDF。预检候选原文为 HTML，另一个旧综述同名文件属于无关论文，两者只用于记录取证限制。",
+  "source_digest": "d10b3147cfa7327e6ed08aa147585621981a08b3926d6824a4128c2713ee66ca",
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "2a8fa5940c73b7ca6fae2b1d8a08124c472ee9efdef137363ed12485471d8a74",
-      "source": {
-        "revision": "3fe4a9563c862b102bc1ffc686c5b297a5e2b941",
-        "path": "README.md",
-        "sha256": "d10b3147cfa7327e6ed08aa147585621981a08b3926d6824a4128c2713ee66ca",
-        "authors": [
-          "Jörgen Backelin"
-        ],
-        "locator": "On the Number of Semigroups of Natural Numbers, Part I, p. 198, §I.1, Theorem (i) and equation (1).",
-        "prior_credit": "Herbert S. Wilf asked for the order of growth by conductor in 1978. Jörgen Backelin proved matching upper and lower bounds in 1990. The conductor is one more than the Frobenius number."
-      },
       "reading": {
         "en": {
           "statement": "For each $n\\in\\mathbb{N}$, let $f(n)$ be the number of numerical semigroups of conductor exactly $n$. Wilf asked for the order of magnitude of $f(n)$ as $n\\to\\infty$.\n\nBackelin’s answer is $f(n)=\\Theta(2^{n/2})$. There exist positive real constants $A,B$ and a natural number $N$ such that every $n\\ge N$ satisfies\n$$\nA\\,2^{n/2}\\le f(n)\\le B\\,2^{n/2}.\n$$",
@@ -35,7 +23,43 @@
           "title": "Wilf 关于按导子计数数值半群的问题",
           "value": "将具有指定导子的全部数值半群的计数增长阶写成闭合命题，给出越过阈值后统一适用的正上下界常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "全自然数半群的导子为零，含零的加法子幺半群不能以 1 为导子。文献的正整数 g 对应 n≥2，且冻结命题可把 N 取为 2。",
+        "correspondence": {
+          "conclusion": "对于足够大的自然数 n，f(n) 介于 2^(n/2) 的两个正实常数倍之间。所选书面证明支持对冻结命题的正向证明。",
+          "correspondence": "以同一个半群建立精确导子 n 与精确 Frobenius 数 n−1 的双射，并将 2^(n/2) 读作 (√2)^n。式 (1) 在此对应下可取 N=2、A=1/4、B=2。",
+          "definitions": "数值半群是自然数中补集有限的加法子幺半群。导子是完整尾部的最早起点。对于存在最大缺失数 g 的数值半群，它的导子是 g+1。",
+          "hypotheses": "f 定义于全部自然数。存在的 A、B 为正实数，N 为自然数。上下两条不等式统一适用于每个 n≥N。",
+          "reviewer": "site-review-SYKzN5PJyoVsieZvYr-29Ba2xXPNQ9tHkm7sB-Nqop4",
+          "scope": "原问是全部半群的精确导子计数。极大或对称半群、按亏格计数和逐半群的 Wilf 不等式各有各的对象。冻结答案采用 Theta 阶，Backelin 还给出归一化的严格下极限与上极限之差。",
+          "source_statement": "Wilf 在 American Mathematical Monthly 85(7)（1978）第 565 页末尾提出独立问题 (b)，询问具有指定精确导子的数值半群总数的增长阶。Backelin 1990 年期刊版给出书面答案。"
+        },
+        "dependencies": "使用冻结 Target.lean 的 Mathlib 定义、Backelin 1990 年期刊 PDF 的定理 (i) 和式 (1)，以及 Delgado arXiv v1 对 Wilf 原问的转录。本站正式准入和证明结论取自各自的题仓 CI 和受理回执。",
+        "domains": "n、N、尾部起点 c 和尾部元素 m 都在含零的自然数中。f(n) 是自然数有限基数，A、B、指数尺度及比较都在实数中。",
+        "evidence": {
+          "audit_sha256": "c77b0a3ae159afc55e5bac92b88fa3e45cbae903d8e8d6f384473a7fcbcd05fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "417ffbb374711f4059ba415b33ad1ce91eaf9c57f0e614b5cf406b468c490902"
+        },
+        "nonvacuity": "对 n≥2，零和从 n 开始的完整尾部组成一个此类半群。任何同导子半群由 n 以下的有限部分决定，计数有限且正，从 N 开始两界均可检验。",
+        "preparer": "site-publication-3fe4a9563c862b102bc1ffc686c5b297a5e2b941",
+        "reviewer": "site-review-SYKzN5PJyoVsieZvYr-29Ba2xXPNQ9tHkm7sB-Nqop4",
+        "source_sha256": "d10b3147cfa7327e6ed08aa147585621981a08b3926d6824a4128c2713ee66ca",
+        "target_digest": "2a8fa5940c73b7ca6fae2b1d8a08124c472ee9efdef137363ed12485471d8a74"
+      },
+      "source": {
+        "authors": [
+          "Jörgen Backelin"
+        ],
+        "locator": "On the Number of Semigroups of Natural Numbers, Part I, p. 198, §I.1, Theorem (i) and equation (1).",
+        "path": "README.md",
+        "prior_credit": "Herbert S. Wilf asked for the order of growth by conductor in 1978. Jörgen Backelin proved matching upper and lower bounds in 1990. The conductor is one more than the Frobenius number.",
+        "revision": "3fe4a9563c862b102bc1ffc686c5b297a5e2b941",
+        "sha256": "d10b3147cfa7327e6ed08aa147585621981a08b3926d6824a4128c2713ee66ca"
+      },
+      "state": "ready",
+      "target_digest": "2a8fa5940c73b7ca6fae2b1d8a08124c472ee9efdef137363ed12485471d8a74"
     }
   }
 }
